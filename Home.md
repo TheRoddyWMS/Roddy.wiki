@@ -17,6 +17,9 @@ Roddy has several key features which make it a good choice to be used as a base 
 
 ## How to start?
 
+Take a look at the example workflow package: [[ project_repository/roddy/manual/usersguide/  | Example workflow ]]
+
+
 Do you want to use it? Then head over to the [[ project_repository/roddy/manual/usersguide/  | Users guide]]
 
 Do you want to develop it? See the [[  project_repository/roddy/manual/developersguide/ | Roddy developer guide ]]
