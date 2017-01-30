@@ -3,7 +3,14 @@ If you want to try out Roddy, you can download our example workflow. The workflo
 # Installation
 
 Make sure, you have a running Docker environment! 
-Download the Docker images (roddybaseimage)[] and (platypusIndelCalling)[] and the (dependencies and scripts bundle)[]
+Open the (denbi / HD-HuB)[https://www.hd-hub.de] (owncloud repository)[https://owncloud.hd-hub.de/index.php/s/3OSHDIY1STzX6Lu/]
+Download the Docker images: 
+(roddybaseimage)[https://owncloud.hd-hub.de/index.php/s/3OSHDIY1STzX6Lu/]
+(platypusIndelCalling)[https://owncloud.hd-hub.de/index.php/s/3OSHDIY1STzX6Lu/]
+and the:
+(dependencies)[https://owncloud.hd-hub.de/index.php/s/3OSHDIY1STzX6Lu/PlatypusIndelCallingWorkflowDependencies.tar.gz]
+(scripts bundle)[https://owncloud.hd-hub.de/index.php/s/3OSHDIY1STzX6Lu/]
+
 Import the Docker images
 Create an output directory
 
