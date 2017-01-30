@@ -18,6 +18,10 @@ Also download:
 Create unpack the scripts file. The bundle directory will be created.
 Unpack the dependencies file and move the folder dependenciesPlatypusIndel/ to the bundle directory.
 
+
+Now you are nearly prepared and only need files which you can analyse. For this example, you will need a control and a tumor bam file plus their index files. The bam files need 
+
+
 # Example usage
 
 
