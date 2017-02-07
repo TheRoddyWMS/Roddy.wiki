@@ -18,7 +18,7 @@ Below, you'll find, how things are (or are supposed to be) handled in git.
 
 ## How to get started
 
-Have you already checked out the [[ project_repository/roddy/manual/InstallationGuide | Installation guide ]]? If not, please do so and do not forget to use the developer settings instead of the user settings.
+Have you already checked out the [[ installation guide | Installation guide ]]? If not, please do so and do not forget to use the developer settings instead of the user settings.
 
 ## Compiling Roddy
 
@@ -40,7 +40,7 @@ lang=bash
 bash roddy.sh pack
 ```
 
-//pack// will create a new version directory and zip file in dist/bin. Both can be used to distribute Roddy.
+**pack** will create a new version directory and zip file in dist/bin. Both can be used to distribute Roddy.
 
 
 ## Where should I look first? How is Roddy organized?
@@ -75,4 +75,4 @@ In addition to the master based tags, there will be release branches. They will 
 
 ## Coding Guidelines
 
-The coding guidelines, such as naming conventions, code style, assumptions, etc. are collected it [[ /w/project_repository/roddy/manual/coding_guide/ | this ]] document.
+The coding guidelines, such as naming conventions, code style, assumptions, etc. are collected it [[ this | coding_guide ]] document.
