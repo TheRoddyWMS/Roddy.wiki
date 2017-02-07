@@ -20,9 +20,9 @@ Roddy has several key features which make it a good choice to be used as a base 
 Take a look at the example workflow package: [[ Example workflow  | Example-workflow  ]]
 
 
-Do you want to use it? Then head over to the [[ project_repository/roddy/manual/usersguide/  | Users-guide]]
+Do you want to use it? Then head over to the [[ project_repository/roddy/manual/usersguide/  | User-Guide]]
 
-Do you want to develop it? See the [[  project_repository/roddy/manual/developersguide/ | Roddy developer guide ]]
+Do you want to develop it? See the [[  project_repository/roddy/manual/developersguide/ | Developer-Guide ]]
 
 Do you want to develop with it? Open up the [[ project_repository/roddy/manual/plugindevelopersguide/ | Plugin developers guide ]]
 
