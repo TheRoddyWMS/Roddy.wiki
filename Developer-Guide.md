@@ -75,4 +75,4 @@ In addition to the master based tags, there will be release branches. They will 
 
 ## Coding Guidelines
 
-The coding guidelines, such as naming conventions, code style, assumptions, etc. are collected it [[ this | coding_guide ]] document.
+The coding guidelines, such as naming conventions, code style, assumptions, etc. are collected it [[ this | Code_guidelines ]] document.
