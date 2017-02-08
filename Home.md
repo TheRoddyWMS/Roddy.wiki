@@ -24,6 +24,6 @@ Do you want to use it? Then head over to the [[ Users guide  | User-Guide]]
 
 Do you want to develop it? See the [[  Developers guide | Developer-Guide ]]
 
-Do you want to develop with it? Open up the [[ Plugin developers guide | Plugin-Developer-Guide ]]
+Do you want to develop with it? Open up the [[ Plugin developers guide | Plugin-developers-guide ]]
 
 Do you have questions? Please visit the [[ F.A.Q. | FAQ ]] section
