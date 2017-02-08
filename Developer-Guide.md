@@ -26,12 +26,12 @@ Have you already checked out the [[ installation guide | Installation guide ]]? 
 
 * ./
  * roddy.sh top-level script
- * built Roddy.jar, PluginBase.jar, DefaultPlugin.jarr
+ * built Roddy.jar, PluginBase.jar, DefaultPlugin.jar
 * ./RoddyCore
  * buildversion.txt: current buildversion
  * Java/Groovy sources
 * dist/bin
- * current/ and $major.$minor.$build-$revision release directories
+ * current/ and $major.$minor.$build-$revision/ release directories
 * dist/plugins
  * plugin installation directory always search for plugins and containing the DefaultPlugin and PluginBase plugins
 * dist/runtimeDevel
