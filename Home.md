@@ -15,6 +15,8 @@ Roddy has several key features which make it a good choice to be used as a base 
 - Only a few dependencies and no database for the Roddy core application necessary
 - Various execution modes to support users to get their work done faster
 
+The multi-layer configuration system and the handling of plugin versions make Roddy particularly well suited for multi-user, multi-project environments.
+
 ## How to start?
 
 Take a look at the example workflow package: [[ Example workflow  | Example-workflow  ]]
