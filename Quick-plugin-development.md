@@ -2,11 +2,11 @@ This page should give you an idea and proper knowledge to start your own Roddy b
 
 Initially you should at least read the "Where to start" section. Afterwards you can decide if you want either:
 
-//"10 minutes of meaty meat"// or //"Get a new Roddy workflow running in 10 minutes"//
+_"10 minutes of meaty meat"_ or _"Get a new Roddy workflow running in 10 minutes"_
 
 or
 
-//A full walkthrough//  
+_A full walkthrough_  
 
 ## Where to start
 
@@ -44,10 +44,10 @@ lang=bash
 bash roddy.sh createnewworkflow PluginID[:dependencyPlugin] [native|brawl:]WorkflowID
 ```
 
-- Set //PluginID// to either an existing or a new Plugin.
-- Set //dependenyPlugin// to a parent plugin
+- Set _PluginID_ to either an existing or a new Plugin.
+- Set _dependenyPlugin_ to a parent plugin
 - Select if you want a Java, a native (Bash) or a Brawl workflow
-- Finally, set the workflows name with at //WorkflowID//
+- Finally, set the workflows name with at _WorkflowID_
 
 So e.g. create a Java workflow called FirstWorkflow in a plugin called NewPlugin:
 
@@ -63,7 +63,7 @@ lang=bash
 bash roddy.sh createnewworkflow AnotherPlugin:NewPlugin SecondWorkflow
 ```
 
-//Oh I have something new now... but where is it?//
+_Oh I have something new now... but where is it?_
 
 Good question, that totally depends on your application ini file and the setup plugin directories.
 
