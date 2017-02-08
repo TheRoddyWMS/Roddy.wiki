@@ -25,17 +25,17 @@ Have you already checked out the [[ installation guide | Installation guide ]]? 
 ### Repository Structure
 
 * ./
-** roddy.sh top-level script
-** built Roddy.jar, PluginBase.jar, DefaultPlugin.jarr
+ * roddy.sh top-level script
+ * built Roddy.jar, PluginBase.jar, DefaultPlugin.jarr
 * ./RoddyCore
-** buildversion.txt: current buildversion
-** Java/Groovy sources
+ * buildversion.txt: current buildversion
+ * Java/Groovy sources
 * dist/bin
-** current/ and $major.$minor.$build-$revision release directories
+ * current/ and $major.$minor.$build-$revision release directories
 * dist/plugins
-** plugin installation directory always search for plugins and containing the DefaultPlugin and PluginBase plugins
+ * plugin installation directory always search for plugins and containing the DefaultPlugin and PluginBase plugins
 * dist/runtimeDevel
-** groovy/, groovy-$major.$minor.$build, jdk, jre, jdk$major.$minor.$build_$revision directories. These are usually links to a central installation. The unversioned directories are only used for Roddy 2.2 and before.
+ * groovy/, groovy-$major.$minor.$build, jdk, jre, jdk$major.$minor.$build_$revision directories. These are usually links to a central installation. The unversioned directories are only used for Roddy 2.2 and before.
 
 ## Compiling Roddy
 
