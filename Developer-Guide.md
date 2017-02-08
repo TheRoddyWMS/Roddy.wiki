@@ -1,10 +1,10 @@
 ## Development model
 
-For the development of Roddy, we use a system adapted from the mainline model. This means, we normally do not create specific branches or tags for versions. But to keep things sorted and clear for the user, we "pack" fixed versions of Roddy from time to time. This way, it is guaranteed, that you can always fall back and use a stable version of Roddy at any time! This switch is done in one line within your application properties file. You can even use different Roddy version for different projects.
+For development we follow the standard git flow with feature branches getting merged into the develop branch and merge into master branch upon release. Occasionally, we also make urgent or interims releases from the develop branch.
 
 ## Roddy versioning scheme
 
-Roddy version numbers consist of three entries: [major].[minor].[build]
+Roddy version numbers consist of three entries: [major].[minor].[build]. These are added to the repository for releases. 
 
 The [major] entry is used to mark huge changes in the Roddy core functions. Backward compatibility is most likely not granted and Roddy will not execute plugins built with different [major] versions.
 
@@ -14,13 +14,32 @@ The [build] number is automatically increased when Roddy is packed or compiled. 
 
 The combination of [major].[minor] can somehow be seen as the API level of Roddy. For a "full API level" the plugin versions of "PluginBase" and "DefaultPlugin" need to be considered as well.  
 
+If we have to maintain old plugin version with bugfixes or feature backports for specific projects in production, then we extend the tag to a full branch called "ReleaseBranch_$major.$minor.$build" and tag the subversions with a "-$revision" suffix. 
+
 Below, you'll find, how things are (or are supposed to be) handled in git.
 
 ## How to get started
 
 Have you already checked out the [[ installation guide | Installation guide ]]? If not, please do so and do not forget to use the developer settings instead of the user settings.
 
+### Repository Structure
+
+* ./
+** roddy.sh top-level script
+** built Roddy.jar, PluginBase.jar, DefaultPlugin.jarr
+* ./RoddyCore
+** buildversion.txt: current buildversion
+** Java/Groovy sources
+* dist/bin
+** current/ and $major.$minor.$build-$revision release directories
+* dist/plugins
+** plugin installation directory always search for plugins and containing the DefaultPlugin and PluginBase plugins
+* dist/runtimeDevel
+** groovy/, groovy-$major.$minor.$build, jdk, jre, jdk$major.$minor.$build_$revision directories. These are usually links to a central installation. The unversioned directories are only used for Roddy 2.2 and before.
+
 ## Compiling Roddy
+
+Currently, the compilation & packaging is implemented in the top-level roddy.sh script that itself calls a number of scripts in the dist/bin/current/helperScripts directory. On the long run we will probably implement a Gradle-based re-implementation of the workflow.
 
 Compiling Roddy is easy:
 
@@ -39,9 +58,7 @@ Similar to compile, Roddy has a pack option:
 lang=bash
 bash roddy.sh pack
 ```
-
 **pack** will create a new version directory and zip file in dist/bin. Both can be used to distribute Roddy.
-
 
 ## Where should I look first? How is Roddy organized?
 
