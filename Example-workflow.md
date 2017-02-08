@@ -17,6 +17,7 @@ Also download:
 
 Create unpack the scripts file. The bundle directory will be created.
 Unpack the dependencies file and move the folder dependenciesPlatypusIndel/ to the bundle directory.
+Create a working directory and give it access rights like chmod 777
 
 
 Now you are nearly prepared and only need files which you can analyse. For this example, you will need a control and a tumor bam file plus their index files. The bam files need to be aligned with BWA (we used versions >= 0.7.8) against hs37d5 and duplication marking should be turned on.
@@ -25,12 +26,22 @@ Now you are nearly prepared and only need files which you can analyse. For this 
 
 The docker container uses a slighty simplified Roddy syntax. Head into the extracted bundle directory. There you will finde the roddy.sh script.
 
-# GUI usage
+You can call the script in the following way:
+```
+bash roddy.sh (mode) (dataset id) (control bam) (tumor bam) (work directory)
+```
+
+So to just run the example:
+```
+bash roddy.sh run TEST [PATH_TO_YOUR_CONTROL] [PATH_TO_YOUR_TUMOR] [PATH_TO_YOUR_WORKING_DIR]
+```
+
+If everything is setup properly, the Roddy docker will now start and create run the workflow. The workflow will take several hours to finish, so make sure to run it in e.g. a screen session-
 
 
 
 # References
-[Platypus]()
-[Annovar]()
-[dbSNP]()
-[BWA]()
+* [Platypus](http://www.well.ox.ac.uk/platypus)
+* [Annovar](http://annovar.openbioinformatics.org/en/latest/user-guide/download/)
+* [dbSNP](https://www.ncbi.nlm.nih.gov/SNP/)
+* [BWA](http://bio-bwa.sourceforge.net)
