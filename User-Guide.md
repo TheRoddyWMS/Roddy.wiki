@@ -2,13 +2,12 @@
 
 This guide will show you how to setup Roddy, so that it is starting and ready to run an analysis for a project. There is a sample NGS workflow available, which will be used in the examples.
 
-For a very quick walkthrough, navigate to [[ project_repository/roddy/manual/usersguide/cheatsheet/ | Quick Walkthrough ]]
+For a very quick walkthrough, navigate to [[ Quick Walkthrough | project_repository/roddy/manual/usersguide/cheatsheet/ ]]
 
-If you do not already have a running installation, you need to clone Roddy from the Phabricator Git repository. See [[ project_repository/roddy/manual/installationguide/ | Installation guide ]] for instructions to install Roddy. 
+If you do not already have a running installation, you need to clone Roddy from the Phabricator Git repository. See [[ Installation Guide | project_repository/roddy/manual/installationguide/ ]] for instructions to install Roddy. 
 
-IMPORTANT: If you do not intend to develop workflows or if you rely on stable releases, you can always use our local Roddy installation in /icgc/ngs_share/ngsPipelines/RoddyStable.
-
-IMPORTANT: A note before we start: The base configuration stacks between Roddy version 2.2.x and 2.3.x are incompatible at some point. Make sure to use the right stack, when you create your project configuration. Please ask us, when you run into trouble.
+> eilslabs NOTE: If you do not intend to develop workflows or if you rely on stable releases, you can always use our local Roddy installation in /icgc/ngs_share/ngsPipelines/RoddyStable.
+> Note that the base configuration stacks between Roddy version 2.2.x and 2.3.x are incompatible at some point. Make sure to use the right stack, when you create your project configuration. Please ask us, when you run into trouble.
 
 After installing Roddy, please head to the Roddy folder and run the Roddy start script:
 
@@ -43,18 +42,18 @@ The current supported ways of execution are:
 Roddy version 2.2.78 build at Fri Sep 18 13:55:26 CEST 2015
 ```
 
-Now you can go on and prepare your the configuration for your project.
+Now you can go on and prepare the configuration for your project.
 
-## Setup Roddy
+## Setup Roddy Configuration
 
-To use Roddy, you need to set it up. For this, you need two things:
+You need two types of configurations: 
 
-1. An application configuration file or (by default applicationProperties.ini)
-2. An XML configuration file for a project
+1. Application configuration file (by default applicationProperties.ini): A ini formatted file that configures properties of the Roddy application, the batch processing system (PBS, SGE, etc.), default paths for configutations and plugins, etc.
+2. An XML configuration file for your project with all parameters of the workflow that you want to use.
 
-### Application ini files
+### Application ini file
 
-Roddy uses ini files to control the application behaviour. The ini files define several things:
+Roddy uses an ini file to control the application behaviour. The ini file define several things:
 
 - Which job system you use
 - How you connect to the processing system
@@ -141,13 +140,13 @@ Usually, you just need to change the following settings:
 You might just remember or store away the above options for the future as they most likely won't change too often. For you the more important settings might be:
 
 - configurationDirectories - Put in a comma separated list of directories, where you keep your project xml files
-- pluginDirectories - Put in a comma separated list of the directories, where your used plugins are stored. Note, that the folder dist/plugins in the Roddy base directory will always be imported. You do not need to set this one.
+- pluginDirectories - Put in a comma separated list of the directories, where your plugins are stored. Note, that the folder dist/plugins in the Roddy base directory, which contains the PluginBase and DefaultPlugin, will always be imported. You do not need to set this one.
 
 You can either copy the content from above or you can also use Roddy to help you with the setup. This will be explained later on.
 
 ### Project configuration files
 
-All workflow specific settings are stored in XML files.
+All workflow-specific settings are stored in XML files.
 
 The configuration files are multi-level, which means, you can
 - Import configuration files into other configuration files
