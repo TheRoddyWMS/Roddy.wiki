@@ -11,18 +11,13 @@ If you do not already have a running installation, you need to clone Roddy from 
 
 After installing Roddy, please head to the Roddy folder and run the Roddy start script:
 
-```
-
-lang=bash
-
+```bash
 bash roddy.sh
-
 ```
 
 If everything is good, Roddy will start and print the help.
 
-```
-lang=bash
+```bash
 Roddy is supposed to be a rapid development and management platform for cluster based workflows.
 The current supported ways of execution are:
  - job submission using qsub with PBS or SGE
@@ -61,8 +56,7 @@ Roddy uses an ini file to control the application behaviour. The ini file define
 
 Please have a look at the following default application properties ini file:
 
-```
-lang=ini
+```ini
 # Default / empty Roddy application configuration file
 # The hash character is only allowed for comments!
 
@@ -152,8 +146,7 @@ The configuration files are multi-level, which means, you can
 - Import configuration files into other configuration files
 - Define several level of configurations and subconfigurations in one file
 
-```
-lang=xml
+```xml
 <configuration configurationType='project'
 		 name='TestProject'
 		 description='A very small project configuration for some workflow tests.'
@@ -183,8 +176,8 @@ very basic project configuration like the one above. You can find an in-detail g
 Good that you ask! First you'll find a standard xml format containing the configuration header. If it is a project configuration file (you could e.g. create a file which contains
 basic settings for your working environment like e.g. commonly used binaries and reference files) then your file must be named with the prefix "projects". Otherwise it will not
 be recognized as a project configuration by Roddy.
-```
-lang=xml
+
+```xml
 <configuration configurationType='project'
                		 name='TestProject'
                		 description='A very small project configuration for some workflow tests.'
@@ -203,8 +196,7 @@ It may contain:
 
 Directly after the header, you will find a list of the imported workflows for your project. The corresponding configuration files are automatically searched in your plugins. The active plugins are retrieved from the plugin directories set in you application ini file.
 
-```
-lang=xml
+```xml
     <availableAnalyses>
         <analysis id='testWorkflow' configuration='TestAnalysis' useplugin="DefaultPlugin:current"/>
         <analysis id='qualityControl' configuration='QualityControlAnalysis' useplugin="QualityControlPlugin:1.0.10"/>
@@ -217,16 +209,14 @@ Each <analysis /> line may enable an additional workflow / analysis for your pro
  - finally, useplugin is used to select the plugin and the plugins version, in which the analysis is searched
 
 Next comes the part where you set the projects input and output folder.
-```
-lang=xml
+```xml
     <configurationvalues>
         <cvalue name='inputBaseDirectory' value='$USERHOME/roddyTests/${projectName}/data' type='path'/>
         <cvalue name='outputBaseDirectory' value='$USERHOME/roddyTests/${projectName}/results' type='path'/>
     </configurationvalues>
 ```
 In most cases, you should be done right now. In case you need other configurations for you projects that slightly differ from your current config, you can add subconfigurations in an unlimited amount of levels.
-```
-lang=xml
+```xml
     <subconfigurations>
         <configuration name="verysmall" usedresourcessize="xs" inheritAnalyses="true" />
     </subconfigurations>
@@ -237,8 +227,7 @@ Subconfigurations are exactly defined like the main configuration. They can cont
 
 Roddy can help you to create an initial project configuration with one command.
 
-```
-lang=bash
+```bash
 bash roddy.sh prepareprojectconfig create [targetprojectfolder] --useRoddyVersion=current
 ```
 
@@ -254,8 +243,7 @@ NOTE: --useRoddyVersion=current is necessary, at least for now.
 
 To use the ini file, you can call Roddy in the following way:
 
-```
-lang=bash
+```bash
 bash roddy.sh --useconfig=[targetprojectfolder]/applicationProperties.ini
 ```
 
@@ -263,8 +251,7 @@ bash roddy.sh --useconfig=[targetprojectfolder]/applicationProperties.ini
 
 Sometimes it is helpful to keep several version for project configuration files. This ensures, that you can always try to go back to an old version of your config. To support this, you can call Roddy in the following way:
 
-```
-lang=bash
+```bash
 bash roddy.sh prepareprojectconfig update [targetprojectfolder]
 ```
 
@@ -283,23 +270,20 @@ A lot options are already set and do not need to be change. However, what you ne
 
 Before you can work with Roddy, you need a proper setup. To find out, if you did everything right, Roddy offers you several options:
 
-```
-lang=bash
+```bash
 bash roddy.sh showconfigpaths  --useconfig=[pathOfIniFile]
 ```
 
 This will show you all available configuration files in your configured paths. Note, that this won't list analysis XML files, as these are loaded in a later stage, where Roddy has knowledge about loaded plugins. If you use this command, you can check, if you set the right paths and if all your files are available.
 
 
-```
-lang=bash
+```bash
 bash roddy.sh listdatasets [project]@[analysis] --useconfig=[pathOfIniFile]
 ```
 
 If everything is properly set and you use the right configuration and analysis, Roddy will be able to search the input and output folders in your project configuration file. It will then display a list of all found datasets. Roddy will search both folders and the result will be combined, so you will not get doublettes. If you see the list of your datasets, you can now run your analysis, but before you do this, you can also try some more things before.
 
-```
-lang=bash
+```bash
 bash roddy.sh printruntimeconfig [project]@[analysis] [pid] --useconfig=[pathOfIniFile]
 ```
 
@@ -310,15 +294,13 @@ If you run a workflow for the first time, it might make sense to check the gener
 
 Of course, there is one more thing you can do before starting a process: You can call Roddy with testrun.
 
-```
-lang=bash
+```bash
 bash roddy.sh testrun [project]@[analysis] [pattern]/[ALL] --useconfig=[pathOfIniFile]
 ```
 
 testrun will nearly do the same thing as run, except, that it does not start cluster jobs. It will list all the jobs which will be executed. Please take a close look at the output for all the jobs. testrun and all the other run commands are all triggered with a dataset id pattern. We'll explain that soon. First an example for a job output:
 
-```
-lang=Bash
+```bash
     0x789C44FF73F: fastqc [ -l walltime=1000:00:00]
       pid                       : H006-1
       PID                       : H006-1
@@ -337,15 +319,13 @@ Let's see, showconfigpaths worked, listdatasets worked, printanalysisxml worked 
  
  Let's start and run something.
  
-```
-lang=bash
+```bash
 bash roddy.sh run [project]@[analysis] [pattern]/[ALL] --useconfig=[pathOfIniFile]
 ```
 
 Instead of the output of testrun, Roddy will now try and run the jobs on your processing backend. If all jobs fail, you might have the wrong settings. If some fail, there might be problems with the backend. Roddy will also try to tell you what sort of problems there are. But this won't work in every case. We won't bother you with the full output now, but something like the following will show up in case of success:
 
-```
-lang=bash
+```bash
 
 ```
 
@@ -355,15 +335,13 @@ Finally, you started something. Now all you have to to is to wait until your pro
 
 Sometimes, it can be nice to know if a process is still running or if there were faulty jobs and sometimes you just want to restart a process. Roddy has what you need: checkworkflowstatus, testrerun and rerun. 
 
-```
-lang=bash
+```bash
 bash roddy.sh checkworkflowstatus [project]@[analysis] [pattern]/[ALL] --useconfig=[pathOfIniFile]
 ```
 
 checkworkflowstatus will create a table listing your selection of datasets and their states:
 
-```
-lang=bash
+```bash
 [outDir]: /home/heinold/temp/roddyLocalTest/testproject/rpp
 Dataset       State     #    OK   ERR  User      Folder / Message
 A100          UNSTARTED 0    0    0    Not executed (or the Roddy log files were deleted).
@@ -393,8 +371,7 @@ Please consider using only one analysis import per project xml file, if you set 
 
 IMPORTANT: Before you enable an analysis for your project, make sure that you are allowed to run this specific analysis! Talk to your group leader (or Roland) first!
 
-```
-lang=xml
+```xml
 <!-- Roddy 2.2.x -->
 <analysis id='snvCalling' configuration='snvCallingAnalysis' useplugin="COWorkflows:1.0.132-4" />
 <analysis id='indelCalling' configuration='indelCallingAnalysis'  useplugin="COWorkflows:1.0.132-4" />
