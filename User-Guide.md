@@ -300,16 +300,19 @@ bash roddy.sh printruntimeconfig [project]@[analysis] [pid] --useconfig=[pathOfI
 
 If you run a workflow for the first time, it might make sense to check the generated runtime configuration file before you start a process. The above command will do that for the pid set by you. Is everything right? Good, then you can go on and start a process. If not, you need to check your configuration files.
 
-
 ### Run a project
 
-Of course, there is one more thing you can do before starting a process: You can call Roddy with testrun.
+There is one more thing you can do before starting a process: You can call Roddy with testrun:
 
 ```bash
 bash roddy.sh testrun [project]@[analysis] [pattern]/[ALL] --useconfig=[pathOfIniFile]
 ```
 
-testrun will nearly do the same thing as run, except, that it does not start cluster jobs. It will list all the jobs which will be executed. Please take a close look at the output for all the jobs. testrun and all the other run commands are all triggered with a dataset id pattern. We'll explain that soon. First an example for a job output:
+testrun will nearly do the same thing as run, except, that it does not start cluster jobs. It will list all the jobs which will be executed. Please take a close look at the output for all the jobs. testrun and all the other run commands are all triggered with a dataset id pattern. We'll explain that soon. 
+
+> Some explanation for the dataset patterns. Roddy selects and lists datasets like e.g. _ls_. This means, you can use all sorts of wildcards and patterns. Valid patterns are e.g. H063*, \*-A\*, ???3-* and so on. But! Keep in mind, that wildcards will may already be resolved by the shell (e.g. Bash is always good for surprises). testrun will help you find out, if the patterns you use are working. Also note, that a plain * won't work at least for Bash. If you want to run all datasets, use the dataset selector [ALL]. 
+
+Now let's look at an example for a job output:
 
 ```bash
     0x789C44FF73F: fastqc [ -l walltime=1000:00:00]
@@ -324,9 +327,9 @@ testrun will nearly do the same thing as run, except, that it does not start clu
       RODDY_PARENT_JOBS         : parameterArray=()
 ```
 
-This is the output for a job calling fastqc on a fastq file, to go easy, we just named it fastqc. First, there is a fake job id, which is used in test cases. This will be replaced by an id of your processing backend. The job id is followed by the resource settings specific to your configured processing backend. Here it is the walltime setting for a PBS system. The next lines are the parameters which will be passed to the job. Some of the parameters are set for every job including pid/PID, CONFIG_FILE or ANALYSIS_DIR. The abbreviations like \[ exDir\] or \[ inDir\] are explained in the header of the testrun output. They are there to make things more readable. Other parameters like e.g. FILENAME_FASTQC are job specific. In this case, there is a fastq file for the job input and a zip file containing the job output. Filenames are based on rules which are normally included in analysis configuration files.
+This is the output for a job calling fastqc on a fastq file, to go easy, we just named it fastqc. First, there is a fake job id, which is used in test cases. If you call _run_ instead of _testrun_, this will be replaced by a job identifier produced by your processing backend (PBS, SGE, etc.). The job id is followed by the resource settings specific to your configured processing backend. Here it is the walltime setting for a PBS system. The next lines are the parameters which will be passed to the job. Some of the parameters are set for every job including pid/PID ("patient id", this is the "dataset"), CONFIG_FILE or ANALYSIS_DIR. The abbreviations like [exDir] or [inDir] are explained in the header of the testrun output. They are there to make things more readable. Other parameters like e.g. FILENAME_FASTQC are job specific. In this case, there is a fastq file for the job input and a zip file containing the job output. Filenames are based on rules which are normally included in analysis configuration files.
  
-Let's see, showconfigpaths worked, listdatasets worked, printanalysisxml worked and also testrun. What's left? Right: run! But before that, some explanation for the dataset patterns. Roddy selects and lists datasets like e.g. _ls_. This means, you can use all sorts of wildcards and patterns. But! Keep in mind, that wildcards might already be resolved at runtime (e.g. Bash is always good for surprises). testrun will help you find out, if the patterns you use are working. Also note, that * won't work at least for Bash. If you want to run all datasets, use \[ALL\]. Valid patterns are e.g. H063*, \*-A\*, ???3-* and so on.
+Let's see, showconfigpaths worked, listdatasets worked, printanalysisxml worked and also testrun. What's left? Right: run! 
  
  Let's start and run something.
  
