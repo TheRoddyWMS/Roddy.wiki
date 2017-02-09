@@ -54,6 +54,8 @@ Roddy uses an ini file to control the application behaviour. The ini file define
 - How you connect to the processing system
 - Where Roddy shall search for plugins and configuration files
 
+By default, Roddy will use the ini file located at _$HOME/.roddy/applicationProperties.ini_, but you can select any other file with the _--useconfig__ command-line option.
+
 Please have a look at the following default application properties ini file:
 
 ```ini
@@ -192,9 +194,9 @@ It may contain:
 
 - A description
 - Imports for other configuration files.  **//import//** can hold a comma separated list of other configuration id's / names
-- A switch for the size of the data you are dealing with. You can leave that out by now. This ranges from "**//xs//** " to "**//xl//**" and defaults to "**//l//**"
+- A switch for the size of the data you are dealing with. In the analysis configuration every tool can have different level of resources im memory, CPU, and walltime. This option in the project XML allows you to select a project-wide resource requirement level for the size of the input data expected in the project. The values t, xs, s, m, l, xl are allowed the and default is "**//l//**".
 
-Directly after the header, you will find a list of the imported workflows for your project. The corresponding configuration files are automatically searched in your plugins. The active plugins are retrieved from the plugin directories set in you application ini file.
+Directly after the header, you will find a list of the imported workflows for your project.
 
 ```xml
     <availableAnalyses>
@@ -202,11 +204,14 @@ Directly after the header, you will find a list of the imported workflows for yo
         <analysis id='qualityControl' configuration='QualityControlAnalysis' useplugin="QualityControlPlugin:1.0.10"/>
     </availableAnalyses>
 ```
-Each <analysis /> line may enable an additional workflow / analysis for your project. To make such a line work, you need to set:
 
- - id to identify the workflow in your project
- - configuration to identify the orignal analysis configuration id. You can also import an analysis several times with a different id value
- - finally, useplugin is used to select the plugin and the plugins version, in which the analysis is searched
+Each <analysis /> line can enable a workflow / analysis for your project. To make such a line work, you need to set:
+
+ - _id_ an arbitrary name that identifies the workflow in your project. This name will be used to call the workflow from the command line.
+ - _configuration_ to identify the original analysis configuration id that is defined in the analysis XML in the plugin. You can also import an analysis several times with a different id value.
+ - finally, useplugin is used to select the plugin and the plugins version, in which the analysis is searched. This parameter is optional.
+
+The corresponding configuration files are automatically searched in your plugins. The active plugins are retrieved from the plugin directories set in you application ini file.
 
 Next comes the part where you set the projects input and output folder.
 ```xml
@@ -215,13 +220,18 @@ Next comes the part where you set the projects input and output folder.
         <cvalue name='outputBaseDirectory' value='$USERHOME/roddyTests/${projectName}/results' type='path'/>
     </configurationvalues>
 ```
-In most cases, you should be done right now. In case you need other configurations for you projects that slightly differ from your current config, you can add subconfigurations in an unlimited amount of levels.
+
+In most cases, you should be done right now. 
+
+### Analysis-specific configuration
+
+Occasionally, you may want to set specific parameters only for specific analyses. In this case you can add subconfigurations:
 ```xml
     <subconfigurations>
         <configuration name="verysmall" usedresourcessize="xs" inheritAnalyses="true" />
     </subconfigurations>
 ```
-Subconfigurations are exactly defined like the main configuration. They can contain the same sections. Each value, which is defined by you, overrides a value of the parent configuration.
+Subconfigurations are exactly defined like the main configuration. They can contain the same sections. Each value, which is defined by you, overrides a value of the parent configuration. Subconfigurations can be nested and affect all _<analysis>_ tags that are nested within.
 
 ### Use Roddy to create an initial project configuration
 
@@ -239,8 +249,6 @@ The command will:
 
 You can now update both the ini file and the xml file to your needs. Do not forget to place the freshly create folder as a configuration folder to the ini file! Please see the explanation above to decide which settings are appropriate for your system.
 
-NOTE: --useRoddyVersion=current is necessary, at least for now.
-
 To use the ini file, you can call Roddy in the following way:
 
 ```bash
@@ -255,27 +263,26 @@ Sometimes it is helpful to keep several version for project configuration files.
 bash roddy.sh prepareprojectconfig update [targetprojectfolder]
 ```
 
-Roddy will then search the latest existing project configuration version and create a new folder with a copy in it. Please keep in mind, that you need to adapt the configuration directories in the ini file! So after you call Roddy, you'll find e.g.:
+Roddy will then search the latest existing project configuration version and create a new folder with a copy in it. 
+
+So after you call Roddy, you'll find e.g.:
 
 - [targetprojectfolder]/roddyProject/versions/version_20150719_111328 and 
 - [targetprojectfolder]/roddyProject/versions/version_20150925_134527
 
 The new folder will contain a copy of the contents of the old folder. You can call Roddy afterwards with the new ini file.
 
-### Open the ini file and check its contents.
-
-A lot options are already set and do not need to be change. However, what you need to add is the proper base configuration folder. Examples are in the ini file and you can look it up there. This mechanism is currently not very feasible. We'll work on it.
+> IMPORTANT: Roddy does not update the _configurationDirectories_ option in the new _applicationProperties.ini_. As of now, you need to manually adapt the configuration directories in the ini file! 
 
 ### Check if things are set up properly
 
-Before you can work with Roddy, you need a proper setup. To find out, if you did everything right, Roddy offers you several options:
+With configurations of complex workflows, it may become very tedious and error prone to ensure that everything is configured correctly. If you work with multiple projects, the first thing to check is the use of the correct configuration files. To find out, if you did everything right, Roddy offers you several options:
 
 ```bash
 bash roddy.sh showconfigpaths  --useconfig=[pathOfIniFile]
 ```
 
 This will show you all available configuration files in your configured paths. Note, that this won't list analysis XML files, as these are loaded in a later stage, where Roddy has knowledge about loaded plugins. If you use this command, you can check, if you set the right paths and if all your files are available.
-
 
 ```bash
 bash roddy.sh listdatasets [project]@[analysis] --useconfig=[pathOfIniFile]
