@@ -193,8 +193,8 @@ The header of the configuration must contain the following:
 It may contain:
 
 - A description
-- Imports for other configuration files.  **//import//** can hold a comma separated list of other configuration id's / names
-- A switch for the size of the data you are dealing with. In the analysis configuration every tool can have different level of resources im memory, CPU, and walltime. This option in the project XML allows you to select a project-wide resource requirement level for the size of the input data expected in the project. The values t, xs, s, m, l, xl are allowed the and default is "**//l//**".
+- Imports for other configuration files.  **import** can hold a comma separated list of other configuration id's / names
+- A switch for the size of the data you are dealing with. In the analysis configuration every tool can have different level of resources im memory, CPU, and walltime. This option in the project XML allows you to select a project-wide resource requirement level for the size of the input data expected in the project. The values t, xs, s, m, l, xl are allowed the and default is "l".
 
 Directly after the header, you will find a list of the imported workflows for your project.
 
@@ -282,11 +282,15 @@ With configurations of complex workflows, it may become very tedious and error p
 bash roddy.sh showconfigpaths  --useconfig=[pathOfIniFile]
 ```
 
-This will show you all available configuration files in your configured paths. Note, that this won't list analysis XML files, as these are loaded in a later stage, where Roddy has knowledge about loaded plugins. If you use this command, you can check, if you set the right paths and if all your files are available.
+This will show you all available configuration files in your configured paths. Note, that this won't list analysis XML files, as these are loaded in a later stage, where Roddy has knowledge about loaded plugins.
+
+With the following command you can check, whether you set the right paths and if all your files are available:
 
 ```bash
 bash roddy.sh listdatasets [project]@[analysis] --useconfig=[pathOfIniFile]
 ```
+
+> NOTE: Roddy supports parsing metadata such as dataset identifiers from paths but additionally has a MetadataTable facility that simplifies metadata input via a table. Some workflows may also be implemented to get the metadata from dedicated configuration values. Therefore, whether this command works may depend on the specific workflow and may require additional command-line parameters or configuration values. Still it can be extremely useful to get a list of all findable datasets.
 
 If everything is properly set and you use the right configuration and analysis, Roddy will be able to search the input and output folders in your project configuration file. It will then display a list of all found datasets. Roddy will search both folders and the result will be combined, so you will not get doublettes. If you see the list of your datasets, you can now run your analysis, but before you do this, you can also try some more things before.
 
