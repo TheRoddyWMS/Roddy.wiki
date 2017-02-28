@@ -3,7 +3,7 @@ If you want to try out Roddy, you can download our example workflow. The workflo
 # Installation
 
 Make sure, you have a running Docker environment! 
-Open the [de.NBI](https://www.denbi.de) / [HD-HuB](https://www.hd-hub.de) **[ownCloud repository](https://owncloud.hd-hub.de/index.php/s/3OSHDIY1STzX6Lu/)**
+Open the [de.NBI](https://www.denbi.de) / [HD-HuB](https://www.hd-hub.de) **[ownCloud repository](https://owncloud.hd-hub.de/index.php/s/3OSHDIY1STzX6Lu)**
 
 Download the Docker images: 
 * The base image for our example: roddybaseimage.tar.gz
