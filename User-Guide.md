@@ -6,9 +6,6 @@ For a very quick walkthrough, navigate to [[ Quick Walkthrough | project_reposit
 
 If you do not already have a running installation, you need to clone Roddy from the Phabricator Git repository. See [[ Installation Guide | project_repository/roddy/manual/installationguide/ ]] for instructions to install Roddy. 
 
-> eilslabs NOTE: If you do not intend to develop workflows or if you rely on stable releases, you can always use our local Roddy installation in /icgc/ngs_share/ngsPipelines/RoddyStable.
-> Note that the base configuration stacks between Roddy version 2.2.x and 2.3.x are incompatible at some point. Make sure to use the right stack, when you create your project configuration. Please ask us, when you run into trouble.
-
 After installing Roddy, please head to the Roddy folder and run the Roddy start script:
 
 ```bash
