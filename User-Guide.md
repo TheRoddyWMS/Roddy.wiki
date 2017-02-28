@@ -383,8 +383,6 @@ Roddys restart / rerun option tries to start only jobs which need to be run. For
 
 Please consider using only one analysis import per project xml file, if you set configuration variables, as configuration values for different workflows might have the same name. This could then lead to misconfigured workflows. If you do not want to create a new file, you can still use subconfigurations for the different workflows.
 
-IMPORTANT: Before you enable an analysis for your project, make sure that you are allowed to run this specific analysis! Talk to your group leader (or Roland) first!
-
 ```xml
 <!-- Roddy 2.2.x -->
 <analysis id='snvCalling' configuration='snvCallingAnalysis' useplugin="COWorkflows:1.0.132-4" />
