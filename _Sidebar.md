@@ -8,6 +8,7 @@
     * [ Code guidelines ](Code-guidelines)
   * [ Plugin developers guide ](Plugin-developers-guide)
     * [ 10 minutes of meat ](Quick-plugin-development)
+    * [ Native Workflows ](NativeWorkflows)
 
 ***
 
