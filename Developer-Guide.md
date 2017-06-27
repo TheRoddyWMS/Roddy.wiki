@@ -2,6 +2,8 @@
 
 For development we follow the standard git flow with feature branches getting merged into the develop branch and merge into master branch upon release. Occasionally, we also make urgent or interims releases from the develop branch.
 
+Please take a look at our short list of [[ Code guideline | https://github.com/eilslabs/Roddy/wiki/Code-guidelines ]]
+
 ## Roddy versioning scheme
 
 Roddy version numbers consist of three entries: [major].[minor].[build]. These are added to the repository for releases. 
